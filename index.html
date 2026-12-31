@@ -813,6 +813,7 @@
             let toastTimer = null;
             let currentDetailItem = null;
             let selectedPayMethod = "Transfer E-Wallet (DANA / GoPay 087748662368)";
+            let isSyncing = false;
 
             function getTodayStr() {
                 const d = new Date();
@@ -912,6 +913,7 @@
 
             function syncToCloud() {
                 if (!storeDocRef) return;
+                isSyncing = true;
                 storeDocRef.set({
                     accounts: accounts,
                     adminWa: adminWa,
@@ -920,14 +922,19 @@
                     posterEnabled: posterEnabled,
                     posterCustomUrl: posterCustomUrl,
                     updatedAt: Date.now()
-                }, { merge: true }).catch(function (err) {
+                }, { merge: true }).then(function () {
+                    setTimeout(function () { isSyncing = false; }, 1200);
+                }).catch(function (err) {
+                    isSyncing = false;
                     console.error("Cloud sync error:", err);
+                    showToast("Gagal simpan ke Cloud! Kemungkinan foto terlalu besar.", true);
                 });
             }
 
             function listenCloudRealtime() {
                 if (!storeDocRef) return;
                 storeDocRef.onSnapshot(function (doc) {
+                    if (isSyncing) return;
                     if (!doc.exists) {
                         syncToCloud();
                         return;
@@ -1443,12 +1450,10 @@
                     updatePhotoPreview(1);
                     return;
                 }
-                const reader = new FileReader();
-                reader.onload = function (ev) {
-                    uploadedDataUrl1 = ev.target.result || "";
+                compressImageFile(file, function (dataUrl) {
+                    uploadedDataUrl1 = dataUrl;
                     updatePhotoPreview(1);
-                };
-                reader.readAsDataURL(file);
+                });
             });
 
             document.getElementById("accImageFile2").addEventListener("change", function (e) {
@@ -1458,13 +1463,38 @@
                     updatePhotoPreview(2);
                     return;
                 }
+                compressImageFile(file, function (dataUrl) {
+                    uploadedDataUrl2 = dataUrl;
+                    updatePhotoPreview(2);
+                });
+            });
+
+            function compressImageFile(file, callback) {
                 const reader = new FileReader();
                 reader.onload = function (ev) {
-                    uploadedDataUrl2 = ev.target.result || "";
-                    updatePhotoPreview(2);
+                    const img = new Image();
+                    img.onload = function () {
+                        const maxW = 900;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxW) {
+                            h = Math.round((h * maxW) / w);
+                            w = maxW;
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        callback(canvas.toDataURL("image/jpeg", 0.72));
+                    };
+                    img.onerror = function () {
+                        callback(ev.target.result || "");
+                    };
+                    img.src = ev.target.result;
                 };
                 reader.readAsDataURL(file);
-            });
+            }
 
             document.getElementById("clearImg1Btn").addEventListener("click", function () {
                 document.getElementById("accImageUrl1").value = "";
