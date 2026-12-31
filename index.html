@@ -160,106 +160,96 @@
                         class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-[#0128FD] hover:text-[#0128FD]">
                         File
                     </button>
+                    <button type="button" data-category="Sosmed"
+                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-[#0128FD] hover:text-[#0128FD]">
+                        Sosmed
+                    </button>
                 </div>
-                <span id="catalogCount" class="text-xs font-semibold text-slate-500">
-                    Menampilkan 0 katalog
-                </span>
+                <p id="catalogCount" class="text-xs font-bold text-slate-500">Menampilkan 0 katalog</p>
             </div>
         </section>
 
-        <!-- GRID KATALOG (2 kolom HP, 3-4 kolom Desktop) -->
-        <section id="catalogGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></section>
+        <!-- GRID KATALOG -->
+        <section id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></section>
 
-        <!-- EMPTY STATE DINAMIS -->
-        <section id="emptyState" class="hidden bg-white border-2 border-dashed border-slate-200 rounded-2xl p-10 sm:p-14 text-center">
-            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#eef1ff] text-[#0128FD] flex items-center justify-center">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+        <!-- EMPTY STATE -->
+        <section id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 py-14 px-4 text-center">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
             </div>
-            <h2 id="emptyTitle" class="text-base sm:text-lg font-extrabold text-slate-800 mb-1">Akun tidak ditemukan</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+            <h3 id="emptyTitle" class="text-sm sm:text-base font-extrabold text-slate-800 mb-1">Akun tidak ditemukan</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Coba kata kunci lain atau pilih filter kategori berbeda.</p>
         </section>
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-white border-t border-slate-200 py-5 mt-8">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500 space-y-2">
+    <footer class="mt-12 bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div>
-                <a id="footerChannelBtn" href="https://whatsapp.com/channel/0029VbEUmHhGk1FoAlQ4QI12" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-emerald-600 hover:text-emerald-700 font-bold hover:underline">
-                    <span>Ikuti Saluran WhatsApp Resmi ZIELLL STORE</span>
-                </a>
+                <p class="text-sm font-black text-[#0128FD]">ZIELLL STORE REGION JABAR [2283]</p>
+                <p class="text-xs text-slate-500">Amanah, Fast Response &amp; Terpercaya.</p>
             </div>
-            <p>&copy; 2026 <strong class="text-slate-800">ZIELLL STORE REGION JABAR [2283]</strong>. Seluruh transaksi dilakukan langsung via WhatsApp Admin resmi.</p>
+            <a id="footerChannelBtn" href="https://whatsapp.com/channel/0029VbEUmHhGk1FoAlQ4QI12" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                <span>Gabung Saluran WA</span>
+            </a>
         </div>
     </footer>
 
     <!-- ==================== MODAL DETAIL KATALOG ==================== -->
-    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
-        <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100">
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
+        <div class="bg-white rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-100">
             <div class="sticky top-0 bg-white/95 backdrop-blur px-5 py-3.5 border-b border-slate-100 flex items-center justify-between z-10">
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Detail Katalog</h3>
-                <button type="button" data-close="detailModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition">&times;</button>
-            </div>
-            <div class="p-5">
-                <!-- Galeri Foto Interaktif (1 atau 2 Foto) -->
-                <div class="mb-4">
-                    <div class="relative rounded-xl overflow-hidden bg-slate-900/5 border border-slate-200">
-                        <div class="max-h-[65vh] overflow-y-auto flex items-start justify-center bg-slate-100">
-                            <img id="detailImg" src="" alt="Preview Katalog" class="w-full h-auto object-contain transition-opacity duration-200">
-                        </div>
-                        <!-- Tombol Prev/Next (muncul hanya jika ada 2 foto) -->
-                        <button id="galleryPrevBtn" type="button" aria-label="Foto sebelumnya"
-                            class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur-sm transition shadow">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                            </svg>
-                        </button>
-                        <button id="galleryNextBtn" type="button" aria-label="Foto berikutnya"
-                            class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur-sm transition shadow">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                            </svg>
-                        </button>
-                        <span id="galleryCounter" class="hidden absolute bottom-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900/70 text-white backdrop-blur-sm">1 / 2</span>
-                    </div>
-                    <p class="text-[11px] text-slate-500 mt-1.5 text-center">Scroll ke bawah pada gambar untuk melihat seluruh bagian foto vertikal (2044 &times; 2560 px).</p>
-                    <!-- Thumbnail (muncul hanya jika ada 2 foto) -->
-                    <div id="galleryThumbs" class="hidden grid grid-cols-2 gap-2 mt-2"></div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
                     <span id="detailCatBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-900 text-white">Polosan</span>
                     <span id="detailStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">Ready</span>
+                    <span id="detailSoldBadge" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Terjual 0</span>
                 </div>
-                <h2 id="detailTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug mb-1">-</h2>
-                <p id="detailPrice" class="text-xl sm:text-2xl font-black text-[#0128FD] mb-4">Rp 0</p>
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 mb-5">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Deskripsi / Spesifikasi</p>
-                    <p id="detailDesc" class="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed">-</p>
+                <button type="button" data-close="detailModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition">&times;</button>
+            </div>
+            <div class="p-4 sm:p-5 space-y-4">
+                <!-- Galeri Foto -->
+                <div class="space-y-2">
+                    <div class="relative aspect-[2044/2560] max-h-[52vh] mx-auto bg-slate-100 rounded-xl overflow-hidden border border-slate-200">
+                        <img id="detailImg" src="" alt="Foto Katalog" class="w-full h-full object-contain bg-slate-900">
+                        <button id="galleryPrevBtn" type="button" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900 text-white font-bold flex items-center justify-center transition">&lsaquo;</button>
+                        <button id="galleryNextBtn" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900 text-white font-bold flex items-center justify-center transition">&rsaquo;</button>
+                        <span id="galleryCounter" class="hidden absolute bottom-2 right-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-900/75 text-white">1 / 2</span>
+                    </div>
+                    <div id="galleryThumbs" class="hidden grid grid-cols-2 gap-2"></div>
                 </div>
-                <div class="space-y-2.5">
-                    <a id="detailWaBtn" href="#" target="_blank" rel="noopener noreferrer"
-                        class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.47 0 .12 5.35.12 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 005.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.47-8.41zM12.06 21.8h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 01-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.85 9.85 0 012.9 7c0 5.46-4.44 9.87-9.91 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-                        </svg>
-                        <span>Beli via WA</span>
-                    </a>
-                    <!-- Tombol Beli Sekarang (khusus kategori Aplikasi & File) -->
+
+                <!-- Judul, Harga, Deskripsi -->
+                <div>
+                    <h3 id="detailTitle" class="text-base sm:text-lg font-black text-slate-900 leading-snug mb-1">-</h3>
+                    <p id="detailPrice" class="text-xl font-black text-[#0128FD] mb-3">Rp 0</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1">Deskripsi / Spesifikasi</p>
+                        <p id="detailDesc" class="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed">-</p>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                     <button id="detailBuyNowBtn" type="button"
-                        class="hidden w-full inline-flex items-center justify-center gap-2 bg-[#0128FD] hover:bg-[#001ec4] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-                        </svg>
-                        <span>Beli Sekarang</span>
+                        class="hidden w-full py-3 px-4 rounded-xl bg-[#0128FD] hover:bg-[#001ec4] text-white font-bold text-sm shadow-sm transition">
+                        Beli Sekarang
                     </button>
+                    <a id="detailWaBtn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition sm:col-span-1">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.47 0 .12 5.35.12 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 005.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.47-8.41zM12.06 21.8h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 01-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.85 9.85 0 012.9 7c0 5.46-4.44 9.87-9.91 9.87z"/>
+                        </svg>
+                        <span>Order via WhatsApp</span>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== MODAL PEMBAYARAN MANUAL (KHUSUS APLIKASI) ==================== -->
+    <!-- ==================== MODAL PEMBAYARAN MANUAL (KHUSUS APLIKASI & FILE) ==================== -->
     <div id="paymentModal" class="hidden fixed inset-0 z-[56] bg-slate-900/65 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
         <div class="bg-white rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100">
             <div class="sticky top-0 bg-white/95 backdrop-blur px-5 py-3.5 border-b border-slate-100 flex items-center justify-between z-10">
@@ -423,6 +413,7 @@
                                     <option value="Polosan">Polosan</option>
                                     <option value="Aplikasi">Aplikasi</option>
                                     <option value="File">File</option>
+                                    <option value="Sosmed">Sosmed</option>
                                 </select>
                             </div>
                             <div>
@@ -1056,7 +1047,7 @@
                 if (filtered.length === 0) {
                     grid.innerHTML = "";
                     emptyState.classList.remove("hidden");
-                    emptyTitle.textContent = activeCategory === "Aplikasi" ? "Aplikasi tidak ditemukan" : (activeCategory === "File" ? "File tidak ditemukan" : "Akun tidak ditemukan");
+                    emptyTitle.textContent = activeCategory === "Aplikasi" ? "Aplikasi tidak ditemukan" : (activeCategory === "File" ? "File tidak ditemukan" : (activeCategory === "Sosmed" ? "Layanan Sosmed tidak ditemukan" : "Akun tidak ditemukan"));
                     return;
                 }
 
@@ -1065,7 +1056,7 @@
                     const isReady = item.status === "Ready";
                     const imgSrc = getPrimaryImage(item);
                     const hasTwoPhotos = Boolean(item.image && item.image.trim() && item.image2 && item.image2.trim());
-                    const isAppOrFile = item.category === "Aplikasi" || item.category === "File";
+                    const isAppOrFile = item.category === "Aplikasi" || item.category === "File" || item.category === "Sosmed";
                     const soldNum = Number(item.soldCount || 0);
                     return (
                         '<article data-card-id="' + item.id + '" class="group cursor-pointer bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-[#0128FD]/40 overflow-hidden flex flex-col transition">' +
@@ -1140,6 +1131,10 @@
 
                 const isReady = item.status === "Ready";
                 document.getElementById("detailCatBadge").textContent = item.category;
+                document.getElementById("detailTitle").textContent = item.title;
+                document.getElementById("detailPrice").textContent = formatRupiah(item.price);
+                document.getElementById("detailDesc").textContent = item.desc;
+
                 const statusBadge = document.getElementById("detailStatusBadge");
                 statusBadge.textContent = item.status;
                 statusBadge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full " +
@@ -1147,12 +1142,29 @@
 
                 const soldBadge = document.getElementById("detailSoldBadge");
                 if (soldBadge) {
-                    if (item.category === "Aplikasi" || item.category === "File") {
+                    if (item.category === "Aplikasi" || item.category === "File" || item.category === "Sosmed") {
                         soldBadge.textContent = "Terjual " + Number(item.soldCount || 0);
                         soldBadge.classList.remove("hidden");
                     } else {
                         soldBadge.classList.add("hidden");
                     }
+                }
+
+                const buyNowBtn = document.getElementById("detailBuyNowBtn");
+                if (buyNowBtn) {
+                    const canBuyNow = item.category === "Aplikasi" || item.category === "File";
+                    buyNowBtn.classList.toggle("hidden", !canBuyNow);
+                }
+
+                const waBtn = document.getElementById("detailWaBtn");
+                if (waBtn) {
+                    const msg = "Halo Admin " + STORE_NAME + ", saya mau order:\n\n" +
+                        "• Produk: " + item.title + "\n" +
+                        "• Kategori: " + item.category + "\n" +
+                        "• Harga: " + formatRupiah(item.price) + "\n" +
+                        "• Status: " + item.status;
+                    waBtn.href = "https://wa.me/" + adminWa + "?text=" + encodeURIComponent(msg);
+                    waBtn.classList.toggle("sm:col-span-2", !(item.category === "Aplikasi" || item.category === "File"));
                 }
 
                 openModal("detailModal");
@@ -1473,7 +1485,7 @@
                 const editIdVal = document.getElementById("editId").value;
                 const title = document.getElementById("accTitle").value.trim();
                 const catVal = document.getElementById("accCategory").value;
-                const category = (catVal === "Aplikasi" || catVal === "File") ? catVal : "Polosan";
+                const category = (catVal === "Aplikasi" || catVal === "File" || catVal === "Sosmed") ? catVal : "Polosan";
                 const price = Number(document.getElementById("accPrice").value) || 0;
                 const status = document.getElementById("accStatus").value === "Terjual" ? "Terjual" : "Ready";
                 const soldCount = Math.max(0, Number(document.getElementById("accSoldCount").value) || 0);
@@ -1526,7 +1538,7 @@
                     const title = (parts[0] || "").trim();
                     if (!title) return;
                     const rawCat = (parts[1] || "").trim().toLowerCase();
-                    const category = rawCat === "aplikasi" ? "Aplikasi" : (rawCat === "file" ? "File" : "Polosan");
+                    const category = rawCat === "aplikasi" ? "Aplikasi" : (rawCat === "file" ? "File" : (rawCat === "sosmed" ? "Sosmed" : "Polosan"));
                     const price = Number(String(parts[2] || "0").replace(/[^0-9]/g, "")) || 0;
                     const status = (parts[3] || "Ready").trim().toLowerCase() === "terjual" ? "Terjual" : "Ready";
                     const desc = (parts[4] || "Spek lengkap hubungi admin.").trim();
@@ -1649,4 +1661,3 @@
     </script>
 </body>
 </html>
-```
