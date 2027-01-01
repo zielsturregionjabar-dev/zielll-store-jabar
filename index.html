@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,6 +16,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -32,10 +34,301 @@
         }
     </script>
     <style>
+        html {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #f4f6fb;
             color: #0f172a;
+        }
+        /* Mode Gelap (Dark Mode) */
+        html.dark body {
+            background-color: #0b1120;
+            color: #f1f5f9;
+        }
+        html.dark .bg-white {
+            background-color: #131c31 !important;
+            color: #f1f5f9;
+        }
+        html.dark .bg-white\/95 {
+            background-color: rgba(19, 28, 49, 0.95) !important;
+        }
+        html.dark .bg-slate-50 {
+            background-color: #0f172a !important;
+        }
+        html.dark .bg-slate-100 {
+            background-color: #1e293b !important;
+        }
+        html.dark .border-slate-100,
+        html.dark .border-slate-200,
+        html.dark .border-slate-200\/80,
+        html.dark .border-slate-300 {
+            border-color: #243047 !important;
+        }
+        html.dark .text-slate-900,
+        html.dark .text-slate-800 {
+            color: #f1f5f9 !important;
+        }
+        html.dark .text-slate-700,
+        html.dark .text-slate-600 {
+            color: #cbd5e1 !important;
+        }
+        html.dark .text-slate-500,
+        html.dark .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+        html.dark input,
+        html.dark select,
+        html.dark textarea {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+        html.dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        /* Efek Liquid Glass pada Filter Kategori */
+        /* Efek Liquid Glass (Dioptimalkan agar enteng di HP) */
+        #filterGroup {
+            position: relative;
+            padding: 5px;
+            border-radius: 9999px;
+            background: rgba(241, 245, 249, 0.82);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.9),
+                0 4px 12px -6px rgba(15, 23, 42, 0.12);
+            transform: translateZ(0);
+        }
+        html.dark #filterGroup {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.08),
+                0 6px 16px -6px rgba(0, 0, 0, 0.45);
+        }
+        .filter-btn {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease !important;
+        }
+        .filter-btn:active {
+            transform: scale(0.95);
+        }
+        /* Kapsul biru yang meluncur (Sliding Pill) */
+        #filterIndicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, rgba(1, 40, 253, 0.95), rgba(37, 99, 235, 0.9));
+            box-shadow:
+                0 6px 16px -4px rgba(1, 40, 253, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+            pointer-events: none;
+            z-index: 0;
+            will-change: transform, width;
+        }
+        .filter-btn.is-liquid-active {
+            background: transparent !important;
+            color: #ffffff !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+        }
+        .filter-btn:not(.is-liquid-active) {
+            background: transparent !important;
+            border-color: transparent !important;
+        }
+        html.dark .filter-btn:not(.is-liquid-active) {
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            border-color: transparent !important;
+        }
+        html.dark .filter-btn:not(.is-liquid-active):hover {
+            background: rgba(51, 65, 85, 0.45) !important;
+            color: #ffffff !important;
+        }
+        /* Efek Micro-Interaction untuk Semua Tombol */
+        button,
+        a[class*="rounded-"] {
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:not(:disabled):active,
+        a[class*="rounded-"]:active {
+            transform: scale(0.94);
+        }
+        @media (hover: hover) {
+            button:not(:disabled):not(.filter-btn):hover,
+            a[class*="rounded-"]:hover {
+                transform: translateY(-1px);
+            }
+            button:not(:disabled):not(.filter-btn):active,
+            a[class*="rounded-"]:active {
+                transform: scale(0.94);
+            }
+        }
+        /* Animasi Slow & Smooth (GPU Accelerated) */
+        @keyframes modalBackdropFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes modalCardSmoothIn {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 14px, 0) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+        #detailModal:not(.hidden),
+        #paymentModal:not(.hidden),
+        #loginModal:not(.hidden),
+        #adminModal:not(.hidden),
+        #welcomeModal:not(.hidden),
+        #lightboxModal:not(.hidden) {
+            animation: modalBackdropFadeIn 0.24s ease-out both;
+            will-change: opacity;
+        }
+        #detailModal:not(.hidden) > div,
+        #paymentModal:not(.hidden) > div,
+        #loginModal:not(.hidden) > div,
+        #adminModal:not(.hidden) > div,
+        #welcomeModal:not(.hidden) > div {
+            animation: modalCardSmoothIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+            will-change: transform, opacity;
+        }
+        /* Animasi kemunculan Kartu Katalog ringan */
+        #catalogGrid article {
+            animation: modalCardSmoothIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+            content-visibility: auto;
+            contain-intrinsic-size: 260px 340px;
+        }
+        /* ========== ANIMASI BANNER WELCOME DINAMIS (WIB) ========== */
+        @keyframes shootingStar {
+            0% { transform: translate3d(0, 0, 0) rotate(-35deg); opacity: 0; }
+            12% { opacity: 1; }
+            65% { transform: translate3d(-280px, 195px, 0) rotate(-35deg); opacity: 0; }
+            100% { transform: translate3d(-280px, 195px, 0) rotate(-35deg); opacity: 0; }
+        }
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        @keyframes sunRiseAnim {
+            0%, 100% { transform: translate(-50%, 6px); }
+            50% { transform: translate(-50%, -2px); }
+        }
+        @keyframes sunFloatAnim {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-4px) scale(1.04); }
+        }
+        @keyframes sunSetAnim {
+            0%, 100% { transform: translate(-50%, 0px); }
+            50% { transform: translate(-50%, 10px); }
+        }
+        .sky-star {
+            position: absolute;
+            width: 2.5px;
+            height: 2.5px;
+            border-radius: 9999px;
+            background: #ffffff;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+            animation: starTwinkle 2.6s ease-in-out infinite;
+        }
+        .shooting-star {
+            position: absolute;
+            width: 90px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(147,197,253,0.5), rgba(255,255,255,0));
+            border-radius: 9999px;
+            filter: drop-shadow(0 0 6px rgba(255,255,255,0.85));
+            opacity: 0;
+            animation: shootingStar 4.2s linear infinite;
+        }
+        .sky-sun-rise {
+            position: absolute;
+            left: 50%;
+            bottom: -24px;
+            width: 110px;
+            height: 110px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #fef08a 0%, #fb923c 55%, rgba(251,146,60,0) 78%);
+            box-shadow: 0 0 48px rgba(251,146,60,0.8);
+            animation: sunRiseAnim 5s ease-in-out infinite;
+        }
+        .sky-sun-noon {
+            position: absolute;
+            top: 14px;
+            right: 10%;
+            width: 78px;
+            height: 78px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #fffbeb 0%, #fde047 50%, rgba(253,224,71,0) 76%);
+            box-shadow: 0 0 45px rgba(253,224,71,0.9);
+            animation: sunFloatAnim 4.5s ease-in-out infinite;
+        }
+        .sky-sun-set {
+            position: absolute;
+            left: 50%;
+            bottom: -30px;
+            width: 120px;
+            height: 120px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #fed7aa 0%, #f97316 50%, #dc2626 72%, rgba(220,38,38,0) 85%);
+            box-shadow: 0 0 55px rgba(249,115,22,0.85);
+            animation: sunSetAnim 5.5s ease-in-out infinite;
+        }
+        /* ========== SPLASH SCREEN & SKELETON LOADING ========== */
+        @keyframes shimmerWave {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .skeleton-box {
+            background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+            background-size: 200% 100%;
+            animation: shimmerWave 1.4s ease-in-out infinite;
+        }
+        html.dark .skeleton-box {
+            background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+            background-size: 200% 100%;
+        }
+        #splashScreen {
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #splashScreen.splash-hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        /* Animasi Smooth Slide & Fade untuk Galeri Foto Modal Detail */
+        @keyframes gallerySlideInNext {
+            from { opacity: 0.35; transform: translate3d(36px, 0, 0) scale(0.985); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        @keyframes gallerySlideInPrev {
+            from { opacity: 0.35; transform: translate3d(-36px, 0, 0) scale(0.985); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        .gallery-anim-next {
+            animation: gallerySlideInNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .gallery-anim-prev {
+            animation: gallerySlideInPrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         /* Scrollbar halus untuk area tabel & modal */
         ::-webkit-scrollbar {
@@ -56,6 +349,21 @@
 </head>
 <body class="min-h-screen flex flex-col bg-[#f4f6fb] text-slate-900 antialiased">
 
+    <!-- ==================== SPLASH SCREEN SINGKAT ==================== -->
+    <div id="splashScreen" class="fixed inset-0 z-[999] bg-[#0b1120] flex flex-col items-center justify-center gap-3 px-6 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-[#0128FD] border-2 border-white/30 overflow-hidden shadow-2xl flex items-center justify-center animate-pulse">
+            <img src="https://files.catbox.moe/nwjjw0.jpg" alt="Logo ZIELLL STORE" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="hidden w-full h-full items-center justify-center text-white font-black text-xl">ZS</span>
+        </div>
+        <div>
+            <p class="text-lg font-black tracking-wider text-white">ZIELLL <span class="text-amber-300">STORE</span></p>
+            <p class="text-[11px] font-semibold tracking-[0.18em] text-blue-200 uppercase mt-0.5">REGION JABAR [2283]</p>
+        </div>
+        <div class="w-32 h-1 rounded-full bg-slate-800 overflow-hidden mt-1">
+            <div class="h-full w-1/2 bg-gradient-to-r from-[#0128FD] to-amber-300 rounded-full animate-pulse"></div>
+        </div>
+    </div>
+
     <!-- ==================== HEADER STICKY ==================== -->
     <header class="sticky top-0 z-40 bg-[#0128FD] text-white shadow-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -72,6 +380,16 @@
             </div>
             <!-- Tombol Header -->
             <div class="flex items-center gap-2 shrink-0">
+                <button id="themeToggleBtn" type="button" aria-label="Ganti Mode Gelap / Terang" title="Mode Gelap / Terang"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white active:scale-95 transition shrink-0">
+                    <svg id="themeIconMoon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                    <svg id="themeIconSun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
                 <button id="openAdminBtn" type="button"
                     class="inline-flex items-center gap-1.5 bg-white text-[#0128FD] hover:bg-blue-50 active:scale-95 font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-xl shadow-sm transition shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -92,7 +410,9 @@
             <img id="heroBannerCustomImg" src="" alt="Banner ZIELLL STORE" class="hidden w-full h-auto max-h-64 sm:max-h-72 object-cover">
 
             <!-- Opsi B: Banner Desain Bawaan -->
-            <div id="heroBannerDefault" class="relative bg-gradient-to-br from-[#0128FD] via-[#011ec2] to-[#08122f] text-white px-5 py-7 sm:px-10 sm:py-10 text-center overflow-hidden">
+            <div id="heroBannerDefault" class="relative bg-gradient-to-br from-[#0128FD] via-[#011ec2] to-[#08122f] text-white px-5 py-7 sm:px-10 sm:py-10 text-center overflow-hidden transition-all duration-1000">
+                <!-- Lapisan Langit Dinamis (Bintang Jatuh / Matahari Terbit / Siang / Tenggelam) -->
+                <div id="heroSkyLayer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
                 <!-- Pola grid & cahaya dekoratif -->
                 <div class="pointer-events-none absolute inset-0 opacity-15" style="background-image: linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px); background-size: 28px 28px;"></div>
                 <div class="pointer-events-none absolute -top-16 -left-16 w-48 h-48 rounded-full bg-sky-400/25 blur-3xl"></div>
@@ -123,7 +443,7 @@
                     <!-- Pill Bawah -->
                     <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-950/45 border border-white/25 backdrop-blur-sm text-[10px] sm:text-xs font-bold tracking-wider uppercase text-blue-50">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        <span>REGION JABAR [2283] &bull; AMANAH &amp; FAST RESPONSE</span>
+                        <span>REGION JABAR [2283] &bull; <span id="wibLiveClock" class="tabular-nums text-amber-300">--:--:-- WIB</span></span>
                     </div>
                 </div>
             </div>
@@ -140,27 +460,28 @@
                     class="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#0128FD] focus:ring-2 focus:ring-[#0128FD]/15 transition">
             </div>
 
-            <!-- Filter Kategori (HANYA 3) & Jumlah -->
+            <!-- Filter Kategori & Jumlah -->
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div id="filterGroup" class="flex flex-wrap items-center gap-2">
+                <div id="filterGroup" class="flex flex-wrap items-center gap-1.5">
+                    <div id="filterIndicator"></div>
                     <button type="button" data-category="Semua"
-                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition bg-[#0128FD] text-white border-[#0128FD] shadow-sm">
+                        class="filter-btn is-liquid-active px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition text-white">
                         Semua
                     </button>
                     <button type="button" data-category="Polosan"
-                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-[#0128FD] hover:text-[#0128FD]">
-                        Polosan
+                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition text-slate-600 hover:text-[#0128FD]">
+                        Akun FF
                     </button>
                     <button type="button" data-category="Aplikasi"
-                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-[#0128FD] hover:text-[#0128FD]">
+                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition text-slate-600 hover:text-[#0128FD]">
                         Aplikasi
                     </button>
                     <button type="button" data-category="File"
-                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-[#0128FD] hover:text-[#0128FD]">
+                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition text-slate-600 hover:text-[#0128FD]">
                         File
                     </button>
                     <button type="button" data-category="Sosmed"
-                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-[#0128FD] hover:text-[#0128FD]">
+                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition text-slate-600 hover:text-[#0128FD]">
                         Sosmed
                     </button>
                 </div>
@@ -169,6 +490,42 @@
         </section>
 
         <!-- GRID KATALOG -->
+        <!-- BANNER PROMO & COUNTDOWN TIMER (Diatur dari Panel Admin) -->
+        <section id="promoBanner" class="hidden mb-5 sm:mb-6 rounded-2xl overflow-hidden shadow-lg border border-amber-400/40 bg-gradient-to-r from-[#0128FD] via-indigo-700 to-purple-800 text-white p-4 sm:p-5 relative">
+            <div class="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-amber-300/20 blur-2xl"></div>
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                <div class="space-y-1">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] sm:text-xs font-black uppercase tracking-wider shadow-sm">
+                        &#128293; PROMO SPESIAL
+                    </span>
+                    <h3 id="promoTitleDisplay" class="text-base sm:text-xl font-black tracking-tight leading-snug">Promo Akhir Tahun</h3>
+                    <p id="promoExpiredText" class="text-[11px] sm:text-xs text-blue-100 font-medium">Berakhir sebelum waktu habis!</p>
+                </div>
+                <!-- Countdown Boxes -->
+                <div id="promoCountdownWrap" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <div class="bg-slate-950/50 border border-white/20 rounded-xl px-2.5 sm:px-3 py-2 min-w-[48px] sm:min-w-[56px] text-center backdrop-blur-sm">
+                        <span id="cdDays" class="block text-base sm:text-xl font-black leading-none text-amber-300">00</span>
+                        <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-blue-100 mt-1">Hari</span>
+                    </div>
+                    <span class="text-base sm:text-xl font-black text-amber-300">:</span>
+                    <div class="bg-slate-950/50 border border-white/20 rounded-xl px-2.5 sm:px-3 py-2 min-w-[48px] sm:min-w-[56px] text-center backdrop-blur-sm">
+                        <span id="cdHours" class="block text-base sm:text-xl font-black leading-none text-amber-300">00</span>
+                        <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-blue-100 mt-1">Jam</span>
+                    </div>
+                    <span class="text-base sm:text-xl font-black text-amber-300">:</span>
+                    <div class="bg-slate-950/50 border border-white/20 rounded-xl px-2.5 sm:px-3 py-2 min-w-[48px] sm:min-w-[56px] text-center backdrop-blur-sm">
+                        <span id="cdMins" class="block text-base sm:text-xl font-black leading-none text-amber-300">00</span>
+                        <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-blue-100 mt-1">Menit</span>
+                    </div>
+                    <span class="text-base sm:text-xl font-black text-amber-300">:</span>
+                    <div class="bg-slate-950/50 border border-white/20 rounded-xl px-2.5 sm:px-3 py-2 min-w-[48px] sm:min-w-[56px] text-center backdrop-blur-sm">
+                        <span id="cdSecs" class="block text-base sm:text-xl font-black leading-none text-amber-300">00</span>
+                        <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-blue-100 mt-1">Detik</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></section>
 
         <!-- EMPTY STATE -->
@@ -206,13 +563,29 @@
                     <span id="detailStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">Ready</span>
                     <span id="detailSoldBadge" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Terjual 0</span>
                 </div>
-                <button type="button" data-close="detailModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition">&times;</button>
+                <div class="flex items-center gap-1.5">
+                    <button id="shareProductBtn" type="button" title="Salin Link Produk"
+                        class="inline-flex items-center gap-1 px-2.5 h-8 rounded-full bg-[#eef1ff] hover:bg-[#0128FD] text-[#0128FD] hover:text-white text-[11px] font-bold transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        <span>Share</span>
+                    </button>
+                    <button type="button" data-close="detailModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition">&times;</button>
+                </div>
             </div>
             <div class="p-4 sm:p-5 space-y-4">
                 <!-- Galeri Foto -->
                 <div class="space-y-2">
-                    <div class="relative aspect-[2044/2560] max-h-[52vh] mx-auto bg-slate-100 rounded-xl overflow-hidden border border-slate-200">
-                        <img id="detailImg" src="" alt="Foto Katalog" class="w-full h-full object-contain bg-slate-900">
+                    <div class="relative aspect-[2044/2560] max-h-[52vh] mx-auto bg-slate-100 rounded-xl overflow-hidden border border-slate-200 group">
+                        <img id="detailImg" src="" alt="Foto Katalog" title="Klik untuk perbesar foto" class="w-full h-full object-contain bg-slate-900 cursor-zoom-in transition duration-300 group-hover:scale-[1.02]">
+                        <button id="detailZoomHintBtn" type="button" title="Perbesar foto"
+                            class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white text-[10px] font-bold backdrop-blur-sm transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6m-3-3h6m5 0a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            <span>Zoom</span>
+                        </button>
                         <button id="galleryPrevBtn" type="button" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900 text-white font-bold flex items-center justify-center transition">&lsaquo;</button>
                         <button id="galleryNextBtn" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900 text-white font-bold flex items-center justify-center transition">&rsaquo;</button>
                         <span id="galleryCounter" class="hidden absolute bottom-2 right-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-900/75 text-white">1 / 2</span>
@@ -400,11 +773,11 @@
 
                         <div>
                             <label for="accTitle" class="block text-xs font-bold text-slate-700 mb-1">Judul Akun / Aplikasi *</label>
-                            <input id="accTitle" type="text" required placeholder="Contoh: FF Polosan Lv.50 Bind Aman"
+                            <input id="accTitle" type="text" required placeholder="Contoh: FF Polosan Lv.50 Bind Kosong"
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0128FD]">
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label for="accCategory" class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
                                 <select id="accCategory" required
@@ -414,11 +787,6 @@
                                     <option value="File">File</option>
                                     <option value="Sosmed">Sosmed</option>
                                 </select>
-                            </div>
-                            <div>
-                                <label for="accPrice" class="block text-xs font-bold text-slate-700 mb-1">Harga (Rp) *</label>
-                                <input id="accPrice" type="number" min="0" required placeholder="50000"
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0128FD]">
                             </div>
                             <div>
                                 <label for="accStatus" class="block text-xs font-bold text-slate-700 mb-1">Status *</label>
@@ -436,44 +804,30 @@
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0128FD]">
                         </div>
 
-                        <!-- Input 2 Foto: Foto 1 (Utama) & Foto 2 (Opsional) -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <!-- FOTO 1 (UTAMA) -->
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div>
-                                        <span class="block text-xs font-extrabold text-slate-800">Foto 1 (Utama)</span>
-                                        <span class="block text-[10px] font-medium text-slate-500">Rekomendasi: 2044 &times; 2560 px (rasio vertikal 4:5)</span>
-                                    </div>
-                                    <button id="clearImg1Btn" type="button" class="hidden text-[11px] font-bold text-red-600 hover:underline shrink-0">Hapus Foto</button>
+                        <!-- Pengaturan Harga & Promo Langsung di Katalog -->
+                        <div class="bg-[#eef1ff] dark:bg-slate-800/60 border border-blue-200 dark:border-slate-700 rounded-xl p-3.5 space-y-3">
+                            <p class="text-xs font-extrabold text-[#0128FD] dark:text-amber-300">&#128293; Harga &amp; Promo Katalog</p>
+                            <div class="space-y-2.5">
+                                <div>
+                                    <label for="accOriginalPrice" class="block text-[11px] font-bold text-slate-700 mb-1">Harga Asli / Coret (Rp) <span class="font-normal text-slate-500">(Opsional)</span></label>
+                                    <input id="accOriginalPrice" type="number" min="0" placeholder="Contoh: 100000"
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0128FD]">
                                 </div>
-                                <div class="relative aspect-[16/10] rounded-lg bg-slate-200/70 overflow-hidden flex items-center justify-center border border-slate-200">
-                                    <img id="previewImg1" src="" alt="Preview Foto 1" class="hidden w-full h-full object-contain">
-                                    <span id="placeholderImg1" class="text-[11px] font-semibold text-slate-500 px-3 text-center">Belum ada foto (otomatis placeholder)</span>
+                                <div>
+                                    <label for="accPrice" class="block text-[11px] font-bold text-slate-700 mb-1">Harga Promo / Jual (Rp) *</label>
+                                    <input id="accPrice" type="number" min="0" required placeholder="Contoh: 50000"
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0128FD]">
                                 </div>
-                                <input id="accImageUrl1" type="text" placeholder="URL Foto 1 (opsional)"
-                                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0128FD]">
-                                <input id="accImageFile1" type="file" accept="image/*"
-                                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-[11px] bg-white">
-                            </div>
-
-                            <!-- FOTO 2 (OPSIONAL) -->
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div>
-                                        <span class="block text-xs font-extrabold text-slate-800">Foto 2 (Opsional)</span>
-                                        <span class="block text-[10px] font-medium text-slate-500">Rekomendasi: 2044 &times; 2560 px (rasio vertikal 4:5)</span>
-                                    </div>
-                                    <button id="clearImg2Btn" type="button" class="hidden text-[11px] font-bold text-red-600 hover:underline shrink-0">Hapus Foto</button>
+                                <div>
+                                    <label for="accPromoLabel" class="block text-[11px] font-bold text-slate-700 mb-1">Label Promo <span class="font-normal text-slate-500">(Opsional)</span></label>
+                                    <input id="accPromoLabel" type="text" placeholder="Contoh: PROMO / DISKON"
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0128FD]">
                                 </div>
-                                <div class="relative aspect-[16/10] rounded-lg bg-slate-200/70 overflow-hidden flex items-center justify-center border border-slate-200">
-                                    <img id="previewImg2" src="" alt="Preview Foto 2" class="hidden w-full h-full object-contain">
-                                    <span id="placeholderImg2" class="text-[11px] font-semibold text-slate-500 px-3 text-center">Opsional: foto tambahan / spek</span>
+                                <div>
+                                    <label for="accPromoEnd" class="block text-[11px] font-bold text-slate-700 mb-1">Batas Waktu Promo <span class="font-normal text-slate-500">(Opsional)</span></label>
+                                    <input id="accPromoEnd" type="datetime-local"
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0128FD]">
                                 </div>
-                                <input id="accImageUrl2" type="text" placeholder="URL Foto 2 (opsional)"
-                                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0128FD]">
-                                <input id="accImageFile2" type="file" accept="image/*"
-                                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-[11px] bg-white">
                             </div>
                         </div>
 
@@ -481,6 +835,41 @@
                             <label for="accDesc" class="block text-xs font-bold text-slate-700 mb-1">Deskripsi / Spesifikasi *</label>
                             <textarea id="accDesc" rows="3" required placeholder="Tulis spesifikasi akun atau detail aplikasi/file..."
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0128FD]"></textarea>
+                        </div>
+
+                        <!-- Upload / URL Foto 1 & Foto 2 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Slot Foto 1 -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-700">Foto 1 (Utama)</span>
+                                    <button id="clearImg1Btn" type="button" class="hidden text-[11px] font-bold text-red-600 hover:underline">Hapus</button>
+                                </div>
+                                <div class="relative aspect-[16/10] bg-slate-200/70 rounded-lg overflow-hidden border border-slate-200 flex items-center justify-center">
+                                    <img id="previewImg1" src="" alt="Preview Foto 1" class="hidden w-full h-full object-cover">
+                                    <span id="placeholderImg1" class="text-[11px] font-semibold text-slate-400">Belum ada foto</span>
+                                </div>
+                                <input id="accImageUrl1" type="text" placeholder="URL Gambar 1 (opsional)"
+                                    class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0128FD]">
+                                <input id="accImageFile1" type="file" accept="image/*"
+                                    class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#eef1ff] file:text-[#0128FD] hover:file:bg-blue-100">
+                            </div>
+
+                            <!-- Slot Foto 2 -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-700">Foto 2 (Opsional)</span>
+                                    <button id="clearImg2Btn" type="button" class="hidden text-[11px] font-bold text-red-600 hover:underline">Hapus</button>
+                                </div>
+                                <div class="relative aspect-[16/10] bg-slate-200/70 rounded-lg overflow-hidden border border-slate-200 flex items-center justify-center">
+                                    <img id="previewImg2" src="" alt="Preview Foto 2" class="hidden w-full h-full object-cover">
+                                    <span id="placeholderImg2" class="text-[11px] font-semibold text-slate-400">Belum ada foto</span>
+                                </div>
+                                <input id="accImageUrl2" type="text" placeholder="URL Gambar 2 (opsional)"
+                                    class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0128FD]">
+                                <input id="accImageFile2" type="file" accept="image/*"
+                                    class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#eef1ff] file:text-[#0128FD] hover:file:bg-blue-100">
+                            </div>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -561,6 +950,47 @@
                     </div>
 
                     <!-- Pengaturan Poster Welcome -->
+                    <!-- Pengaturan Suasana Banner Welcome (Preview Waktu) -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div>
+                            <h4 class="text-sm font-extrabold text-slate-900 mb-1">Suasana Banner Welcome (Test Animasi Waktu)</h4>
+                            <p class="text-xs text-slate-500">Pilih mode manual untuk melihat animasi banner sekarang, atau gunakan Otomatis (WIB).</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2" id="skyModeButtons">
+                            <button type="button" data-sky-mode="auto" class="sky-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-[#0128FD] text-white border-[#0128FD]">Otomatis (WIB)</button>
+                            <button type="button" data-sky-mode="night" class="sky-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-white text-slate-700 border-slate-300">Malam (Bintang Jatuh)</button>
+                            <button type="button" data-sky-mode="sunrise" class="sky-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-white text-slate-700 border-slate-300">Subuh (Terbit)</button>
+                            <button type="button" data-sky-mode="day" class="sky-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-white text-slate-700 border-slate-300">Siang (Terang)</button>
+                            <button type="button" data-sky-mode="sunset" class="sky-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-white text-slate-700 border-slate-300">Sore (Tenggelam)</button>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Banner Promo & Countdown -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div>
+                            <h4 class="text-sm font-extrabold text-slate-900 mb-1">Banner Promo &amp; Countdown Timer</h4>
+                            <p class="text-xs text-slate-500">Tampilkan banner promo dengan hitung mundur otomatis di atas katalog.</p>
+                        </div>
+                        <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                            <input id="settingPromoEnabled" type="checkbox" class="w-4 h-4 rounded accent-[#0128FD]">
+                            <span class="text-xs sm:text-sm font-bold text-slate-800">Aktifkan Banner Promo</span>
+                        </label>
+                        <div>
+                            <label for="settingPromoTitle" class="block text-xs font-bold text-slate-700 mb-1">Nama / Judul Promo</label>
+                            <input id="settingPromoTitle" type="text" placeholder="Contoh: Promo Akhir Tahun"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#0128FD]">
+                        </div>
+                        <div>
+                            <label for="settingPromoEnd" class="block text-xs font-bold text-slate-700 mb-1">Tanggal &amp; Jam Berakhir (Kadaluwarsa)</label>
+                            <input id="settingPromoEnd" type="datetime-local"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#0128FD]">
+                        </div>
+                        <button id="savePromoBtn" type="button"
+                            class="bg-[#0128FD] hover:bg-[#001ec4] text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">
+                            Simpan Pengaturan Promo
+                        </button>
+                    </div>
+
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
                         <div>
                             <h4 class="text-sm font-extrabold text-slate-900 mb-1">Poster Welcome (Pop-up Sambutan)</h4>
@@ -604,6 +1034,19 @@
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="hidden fixed bottom-5 right-5 z-[60] bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xl"></div>
+
+    <!-- ==================== MODAL LIGHTBOX ZOOM FOTO ==================== -->
+    <div id="lightboxModal" class="hidden fixed inset-0 z-[70] bg-slate-950/95 backdrop-blur-sm flex flex-col">
+        <!-- Toolbar Atas -->
+        <div class="flex items-center justify-between px-4 py-3 bg-slate-950/80 border-b border-white/10 z-10">
+            <span class="text-xs sm:text-sm font-bold text-white/90">Preview Foto</span>
+            <button id="lightboxCloseBtn" type="button" title="Tutup" class="w-9 h-9 rounded-xl bg-red-600/90 hover:bg-red-600 text-white font-black text-lg flex items-center justify-center transition">&times;</button>
+        </div>
+        <!-- Area Gambar (Bisa di-scroll saat di-zoom) -->
+        <div id="lightboxCanvas" class="flex-1 overflow-auto flex items-center justify-center p-4 cursor-zoom-out">
+            <img id="lightboxImg" src="" alt="Zoom Foto Katalog" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl transition-transform duration-200 ease-out origin-center select-none">
+        </div>
+    </div>
 
     <!-- ==================== FLOATING BUTTON SALURAN WA (KIRI BAWAH) ==================== -->
     <a id="floatingChannelBtn" href="https://whatsapp.com/channel/0029VbEUmHhGk1FoAlQ4QI12" target="_blank" rel="noopener noreferrer"
@@ -709,16 +1152,18 @@
             const KEY_POSTER_ENABLED = "zielll_store_poster_enabled_v1";
             const KEY_POSTER_URL = "zielll_store_poster_url_v1";
             const KEY_POSTER_HIDE_DATE = "zielll_store_poster_hide_date_v1";
+            const KEY_PROMO_ENABLED = "zielll_store_promo_enabled_v1";
+            const KEY_PROMO_TITLE = "zielll_store_promo_title_v1";
+            const KEY_PROMO_END = "zielll_store_promo_end_v1";
 
-            // Konfigurasi Firebase Cloud Firestore (Real-Time)
+            // Inisialisasi Firebase Firestore
             const firebaseConfig = {
                 apiKey: "AIzaSyAUgm-jH2q4UCVKBRIA0zhWFM6iPQH1lKo",
                 authDomain: "zielll-website.firebaseapp.com",
                 projectId: "zielll-website",
                 storageBucket: "zielll-website.firebasestorage.app",
-                messagingSenderId: "977177587530",
-                appId: "1:977177587530:web:60ed77ea893cb8d54d1bb3",
-                measurementId: "G-BPMNEWS26R0"
+                messagingSenderId: "1234567890",
+                appId: "1:1234567890:web:abcdef"
             };
             let db = null;
             let storeDocRef = null;
@@ -726,7 +1171,7 @@
                 if (typeof firebase !== "undefined") {
                     firebase.initializeApp(firebaseConfig);
                     db = firebase.firestore();
-                    storeDocRef = db.collection("zielll_store").doc("main_data");
+                    storeDocRef = db.collection("stores").doc("zielll_jabar_2283");
                 }
             } catch (e) {
                 console.error("Firebase init error:", e);
@@ -802,6 +1247,10 @@
             let adminPin = DEFAULT_PIN;
             let posterEnabled = true;
             let posterCustomUrl = "";
+            let promoEnabled = false;
+            let promoTitle = "Promo Akhir Tahun";
+            let promoEnd = "";
+            let promoTimerInterval = null;
             let activeCategory = "Semua";
             let searchQuery = "";
             let isAdminLoggedIn = false;
@@ -837,6 +1286,23 @@
                 if (item.image && item.image.trim()) return item.image.trim();
                 if (item.image2 && item.image2.trim()) return item.image2.trim();
                 return makePlaceholder(item.title, item.category);
+            }
+
+            // Cek apakah promo katalog masih aktif atau sudah habis
+            function isPromoExpired(item) {
+                if (!item || !item.promoEnd) return false;
+                const target = new Date(item.promoEnd).getTime();
+                if (isNaN(target)) return false;
+                return Date.now() >= target;
+            }
+
+            function getEffectivePrice(item) {
+                const basePrice = Number(item.price || 0);
+                const origPrice = Number(item.originalPrice || 0);
+                if (origPrice > basePrice && isPromoExpired(item)) {
+                    return origPrice;
+                }
+                return basePrice;
             }
 
             function showToast(msg, isError) {
@@ -894,11 +1360,20 @@
                 const savedPosterUrl = localStorage.getItem(KEY_POSTER_URL);
                 posterCustomUrl = savedPosterUrl ? savedPosterUrl.trim() : "";
 
+                const savedPromoEnabled = localStorage.getItem(KEY_PROMO_ENABLED);
+                promoEnabled = savedPromoEnabled === "true";
+                promoTitle = localStorage.getItem(KEY_PROMO_TITLE) || "Promo Akhir Tahun";
+                promoEnd = localStorage.getItem(KEY_PROMO_END) || "";
+
                 document.getElementById("settingWaInput").value = adminWa;
                 document.getElementById("settingChannelInput").value = channelUrl;
                 document.getElementById("settingPosterEnabled").checked = posterEnabled;
                 document.getElementById("settingPosterUrl").value = posterCustomUrl;
+                document.getElementById("settingPromoEnabled").checked = promoEnabled;
+                document.getElementById("settingPromoTitle").value = promoTitle;
+                document.getElementById("settingPromoEnd").value = promoEnd;
                 updateChannelLinks();
+                startPromoCountdown();
             }
 
             function saveAccounts() {
@@ -920,6 +1395,9 @@
                     adminPin: adminPin,
                     posterEnabled: posterEnabled,
                     posterCustomUrl: posterCustomUrl,
+                    promoEnabled: promoEnabled,
+                    promoTitle: promoTitle,
+                    promoEnd: promoEnd,
                     updatedAt: Date.now()
                 }, { merge: true }).then(function () {
                     setTimeout(function () { isSyncing = false; }, 1200);
@@ -968,11 +1446,28 @@
                         localStorage.setItem(KEY_POSTER_URL, posterCustomUrl);
                         document.getElementById("settingPosterUrl").value = posterCustomUrl;
                     }
+                    if (typeof data.promoEnabled === "boolean") {
+                        promoEnabled = data.promoEnabled;
+                        localStorage.setItem(KEY_PROMO_ENABLED, String(promoEnabled));
+                        document.getElementById("settingPromoEnabled").checked = promoEnabled;
+                    }
+                    if (typeof data.promoTitle === "string") {
+                        promoTitle = data.promoTitle;
+                        localStorage.setItem(KEY_PROMO_TITLE, promoTitle);
+                        document.getElementById("settingPromoTitle").value = promoTitle;
+                    }
+                    if (typeof data.promoEnd === "string") {
+                        promoEnd = data.promoEnd;
+                        localStorage.setItem(KEY_PROMO_END, promoEnd);
+                        document.getElementById("settingPromoEnd").value = promoEnd;
+                    }
                     renderCatalog();
                     renderWelcomePoster();
+                    startPromoCountdown();
                     if (isAdminLoggedIn) renderAdminTable();
                 }, function (err) {
                     console.error("Realtime listener error:", err);
+                    showToast("Gagal memuat katalog dari Cloud (Firebase).", true);
                 });
             }
 
@@ -984,6 +1479,64 @@
                 });
             }
 
+            function startPromoCountdown() {
+                if (promoTimerInterval) {
+                    clearInterval(promoTimerInterval);
+                    promoTimerInterval = null;
+                }
+                const banner = document.getElementById("promoBanner");
+                const titleEl = document.getElementById("promoTitleDisplay");
+                const expiredEl = document.getElementById("promoExpiredText");
+                const dEl = document.getElementById("cdDays");
+                const hEl = document.getElementById("cdHours");
+                const mEl = document.getElementById("cdMins");
+                const sEl = document.getElementById("cdSecs");
+                if (!banner) return;
+
+                if (!promoEnabled || !promoEnd) {
+                    banner.classList.add("hidden");
+                    return;
+                }
+
+                const targetTime = new Date(promoEnd).getTime();
+                if (isNaN(targetTime)) {
+                    banner.classList.add("hidden");
+                    return;
+                }
+
+                titleEl.textContent = promoTitle || "Promo Spesial";
+
+                function tick() {
+                    const diff = targetTime - Date.now();
+                    if (diff <= 0) {
+                        banner.classList.remove("hidden");
+                        dEl.textContent = "00";
+                        hEl.textContent = "00";
+                        mEl.textContent = "00";
+                        sEl.textContent = "00";
+                        expiredEl.textContent = "Promo telah berakhir!";
+                        if (promoTimerInterval) {
+                            clearInterval(promoTimerInterval);
+                            promoTimerInterval = null;
+                        }
+                        return;
+                    }
+                    banner.classList.remove("hidden");
+                    expiredEl.textContent = "Berakhir dalam waktu:";
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+                    dEl.textContent = String(days).padStart(2, "0");
+                    hEl.textContent = String(hours).padStart(2, "0");
+                    mEl.textContent = String(mins).padStart(2, "0");
+                    sEl.textContent = String(secs).padStart(2, "0");
+                }
+
+                tick();
+                promoTimerInterval = setInterval(tick, 1000);
+            }
+
             function renderWelcomePoster() {
                 const heroCustomImg = document.getElementById("heroBannerCustomImg");
                 const heroDefault = document.getElementById("heroBannerDefault");
@@ -993,7 +1546,7 @@
                 const welcomeWaBtn = document.getElementById("welcomeWaBtn");
 
                 if (welcomeWaBtn) {
-                    const msg = "Halo Admin " + STORE_NAME + ", saya mau tanya stok akun / aplikasi yang ready.";
+                    const msg = "Halo Admin " + STORE_NAME + ", saya mau tanya stok akun.";
                     welcomeWaBtn.href = "https://wa.me/" + adminWa + "?text=" + encodeURIComponent(msg);
                 }
 
@@ -1064,20 +1617,32 @@
                     const hasTwoPhotos = Boolean(item.image && item.image.trim() && item.image2 && item.image2.trim());
                     const isAppOrFile = item.category === "Aplikasi" || item.category === "File" || item.category === "Sosmed";
                     const soldNum = Number(item.soldCount || 0);
+                    const expired = isPromoExpired(item);
+                    const effectivePrice = getEffectivePrice(item);
+                    const hasPromoPrice = !expired && Number(item.originalPrice || 0) > Number(item.price || 0);
+                    const promoLabelText = !expired ? (item.promoLabel || "").trim() : "";
+                    const promoEndAttr = (!expired && item.promoEnd) ? ' data-promo-end="' + escapeHtml(item.promoEnd) + '"' : '';
                     return (
                         '<article data-card-id="' + item.id + '" class="group cursor-pointer bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-[#0128FD]/40 overflow-hidden flex flex-col transition">' +
                             '<div class="relative aspect-[2044/2560] bg-slate-100 overflow-hidden">' +
-                                '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(item.title) + '" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">' +
+                                '<img loading="lazy" decoding="async" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(item.title) + '" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">' +
                                 '<div class="absolute top-2 left-2 flex flex-wrap gap-1">' +
                                     '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900/80 text-white backdrop-blur-sm">' + escapeHtml(item.category) + '</span>' +
                                 '</div>' +
+                                (promoLabelText ? '<span class="absolute bottom-2 left-2 text-[10px] font-black px-2 py-0.5 rounded-full bg-red-600 text-white shadow-sm">' + escapeHtml(promoLabelText) + '</span>' : '') +
                                 '<span class="absolute top-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full ' + (isReady ? "bg-emerald-500 text-white" : "bg-red-600 text-white") + '">' + escapeHtml(item.status) + '</span>' +
                                 (hasTwoPhotos ? '<span class="absolute bottom-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900/75 text-white backdrop-blur-sm">2 Foto</span>' : '') +
                             '</div>' +
                             '<div class="p-3 sm:p-4 flex-1 flex flex-col">' +
                                 '<h3 class="text-xs sm:text-sm font-extrabold text-slate-900 line-clamp-2 leading-snug mb-1.5">' + escapeHtml(item.title) + '</h3>' +
-                                '<div class="flex items-center justify-between gap-2 mb-3 mt-auto">' +
-                                    '<p class="text-sm sm:text-base font-black text-[#0128FD]">' + formatRupiah(item.price) + '</p>' +
+                                '<div class="flex items-end justify-between gap-2 mb-3 mt-auto">' +
+                                    '<div class="min-w-0">' +
+                                        (hasPromoPrice ? '<p class="text-[10px] sm:text-xs font-bold text-slate-400 line-through leading-none mb-0.5">' + formatRupiah(item.originalPrice) + '</p>' : '') +
+                                        '<div class="flex items-center flex-wrap gap-1.5">' +
+                                            '<p class="text-sm sm:text-base font-black text-[#0128FD] leading-tight">' + formatRupiah(effectivePrice) + '</p>' +
+                                            ((!expired && item.promoEnd) ? '<span class="catalog-promo-timer text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-red-600 text-white leading-none tabular-nums"' + promoEndAttr + '>--:--:--</span>' : '') +
+                                        '</div>' +
+                                    '</div>' +
                                     (isAppOrFile ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">Terjual ' + soldNum + '</span>' : '') +
                                 '</div>' +
                                 '<button type="button" class="w-full py-2 rounded-xl bg-[#eef1ff] group-hover:bg-[#0128FD] text-[#0128FD] group-hover:text-white text-xs font-bold transition">' +
@@ -1087,9 +1652,10 @@
                         '</article>'
                     );
                 }).join("");
+                updateCatalogPromoTimers();
             }
 
-            function renderDetailGallery() {
+            function renderDetailGallery(direction) {
                 const img = document.getElementById("detailImg");
                 const prevBtn = document.getElementById("galleryPrevBtn");
                 const nextBtn = document.getElementById("galleryNextBtn");
@@ -1097,7 +1663,12 @@
                 const thumbs = document.getElementById("galleryThumbs");
 
                 if (!galleryImages.length) return;
+                img.classList.remove("gallery-anim-next", "gallery-anim-prev");
                 img.src = galleryImages[galleryIndex];
+                if (direction === "next" || direction === "prev") {
+                    void img.offsetWidth;
+                    img.classList.add(direction === "next" ? "gallery-anim-next" : "gallery-anim-prev");
+                }
 
                 if (galleryImages.length > 1) {
                     prevBtn.classList.remove("hidden");
@@ -1136,9 +1707,18 @@
                 renderDetailGallery();
 
                 const isReady = item.status === "Ready";
+                const expired = isPromoExpired(item);
+                const effectivePrice = getEffectivePrice(item);
+                const hasPromoPrice = !expired && Number(item.originalPrice || 0) > Number(item.price || 0);
                 document.getElementById("detailCatBadge").textContent = item.category;
                 document.getElementById("detailTitle").textContent = item.title;
-                document.getElementById("detailPrice").textContent = formatRupiah(item.price);
+                document.getElementById("detailPrice").innerHTML =
+                    (hasPromoPrice ? '<span class="block text-xs font-bold text-slate-400 line-through mb-0.5">' + formatRupiah(item.originalPrice) + '</span>' : '') +
+                    '<span class="inline-flex items-center flex-wrap gap-2">' +
+                        '<span>' + formatRupiah(effectivePrice) + '</span>' +
+                        ((!expired && item.promoEnd) ? '<span class="catalog-promo-timer text-[11px] font-extrabold px-2 py-0.5 rounded bg-red-600 text-white leading-none tabular-nums" data-promo-end="' + escapeHtml(item.promoEnd) + '">--:--:--</span>' : '') +
+                    '</span>';
+                updateCatalogPromoTimers();
                 document.getElementById("detailDesc").textContent = item.desc;
 
                 const statusBadge = document.getElementById("detailStatusBadge");
@@ -1167,7 +1747,7 @@
                     const msg = "Halo Admin " + STORE_NAME + ", saya mau order:\n\n" +
                         "• Produk: " + item.title + "\n" +
                         "• Kategori: " + item.category + "\n" +
-                        "• Harga: " + formatRupiah(item.price) + "\n" +
+                        "• Harga: " + formatRupiah(effectivePrice) + "\n" +
                         "• Status: " + item.status;
                     waBtn.href = "https://wa.me/" + adminWa + "?text=" + encodeURIComponent(msg);
                     waBtn.classList.toggle("sm:col-span-2", !(item.category === "Aplikasi" || item.category === "File"));
@@ -1181,7 +1761,7 @@
                 const msg = "Halo Admin " + STORE_NAME + ", saya sudah melakukan pembayaran untuk:\n\n" +
                     "• Produk: " + currentDetailItem.title + "\n" +
                     "• Kategori: " + currentDetailItem.category + "\n" +
-                    "• Harga: " + formatRupiah(currentDetailItem.price) + "\n" +
+                    "• Harga: " + formatRupiah(getEffectivePrice(currentDetailItem)) + "\n" +
                     "• Metode: " + selectedPayMethod + "\n\nBerikut saya lampirkan bukti pembayarannya.";
                 document.getElementById("sendProofBtn").href = "https://wa.me/" + adminWa + "?text=" + encodeURIComponent(msg);
             }
@@ -1203,10 +1783,23 @@
             }
 
             // Event Listener tombol Beli Sekarang & Modal Pembayaran
+            document.getElementById("shareProductBtn").addEventListener("click", function () {
+                if (!currentDetailItem) return;
+                const effectivePrice = getEffectivePrice(currentDetailItem);
+                const msg =
+                    "Cek produk ini di " + STORE_NAME + "!\n\n" +
+                    "• Produk: " + currentDetailItem.title + "\n" +
+                    "• Kategori: " + currentDetailItem.category + "\n" +
+                    "• Harga: " + formatRupiah(effectivePrice) + "\n" +
+                    "• Status: " + currentDetailItem.status;
+                window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+                showToast("Meneruskan ke WhatsApp...");
+            });
+
             document.getElementById("detailBuyNowBtn").addEventListener("click", function () {
                 if (!currentDetailItem) return;
                 document.getElementById("payProductSummary").textContent = currentDetailItem.title;
-                document.getElementById("payTotalPrice").textContent = formatRupiah(currentDetailItem.price);
+                document.getElementById("payTotalPrice").textContent = formatRupiah(getEffectivePrice(currentDetailItem));
                 setPaymentMethod("transfer");
                 closeModal("detailModal");
                 openModal("paymentModal");
@@ -1299,6 +1892,9 @@
                 document.getElementById("accPrice").value = "";
                 document.getElementById("accStatus").value = "Ready";
                 document.getElementById("accSoldCount").value = "";
+                document.getElementById("accOriginalPrice").value = "";
+                document.getElementById("accPromoLabel").value = "";
+                document.getElementById("accPromoEnd").value = "";
                 document.getElementById("accDesc").value = "";
                 document.getElementById("accImageUrl1").value = "";
                 document.getElementById("accImageFile1").value = "";
@@ -1316,20 +1912,74 @@
             document.getElementById("galleryPrevBtn").addEventListener("click", function () {
                 if (galleryImages.length < 2) return;
                 galleryIndex = (galleryIndex - 1 + galleryImages.length) % galleryImages.length;
-                renderDetailGallery();
+                renderDetailGallery("prev");
             });
 
             document.getElementById("galleryNextBtn").addEventListener("click", function () {
                 if (galleryImages.length < 2) return;
                 galleryIndex = (galleryIndex + 1) % galleryImages.length;
-                renderDetailGallery();
+                renderDetailGallery("next");
             });
 
             document.getElementById("galleryThumbs").addEventListener("click", function (e) {
                 const btn = e.target.closest("[data-thumb-idx]");
                 if (!btn) return;
-                galleryIndex = Number(btn.getAttribute("data-thumb-idx"));
-                renderDetailGallery();
+                const nextIdx = Number(btn.getAttribute("data-thumb-idx"));
+                if (nextIdx === galleryIndex) return;
+                const dir = nextIdx > galleryIndex ? "next" : "prev";
+                galleryIndex = nextIdx;
+                renderDetailGallery(dir);
+            });
+
+            // Fitur Swipe (Geser Jari) Kiri/Kanan pada Foto Modal Detail untuk HP
+            const detailImgEl = document.getElementById("detailImg");
+            let touchStartX = 0;
+            let touchEndX = 0;
+            detailImgEl.addEventListener("touchstart", function (e) {
+                if (galleryImages.length < 2) return;
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            detailImgEl.addEventListener("touchend", function (e) {
+                if (galleryImages.length < 2) return;
+                touchEndX = e.changedTouches[0].screenX;
+                const diffX = touchEndX - touchStartX;
+                if (Math.abs(diffX) > 40) {
+                    if (diffX < 0) {
+                        galleryIndex = (galleryIndex + 1) % galleryImages.length;
+                        renderDetailGallery("next");
+                    } else {
+                        galleryIndex = (galleryIndex - 1 + galleryImages.length) % galleryImages.length;
+                        renderDetailGallery("prev");
+                    }
+                }
+            }, { passive: true });
+
+            // Fitur Lightbox Zoom Foto Detail
+            let lightboxScale = 1;
+            function updateLightboxZoom() {
+                const img = document.getElementById("lightboxImg");
+                if (img) img.style.transform = "scale(" + lightboxScale + ")";
+            }
+            function openLightbox() {
+                const src = document.getElementById("detailImg").src;
+                if (!src) return;
+                lightboxScale = 1;
+                document.getElementById("lightboxImg").src = src;
+                updateLightboxZoom();
+                openModal("lightboxModal");
+            }
+            document.getElementById("detailImg").addEventListener("click", openLightbox);
+            document.getElementById("detailZoomHintBtn").addEventListener("click", openLightbox);
+            document.getElementById("lightboxCloseBtn").addEventListener("click", function () {
+                closeModal("lightboxModal");
+            });
+            document.getElementById("lightboxCanvas").addEventListener("click", function (e) {
+                if (e.target.id === "lightboxCanvas") closeModal("lightboxModal");
+            });
+            document.getElementById("lightboxImg").addEventListener("click", function (e) {
+                e.stopPropagation();
+                lightboxScale = lightboxScale < 2 ? 2 : 1;
+                updateLightboxZoom();
             });
 
             // Event Listeners
@@ -1346,10 +1996,30 @@
                     const active = b === btn;
                     b.className = "filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition " +
                         (active
-                            ? "bg-[#0128FD] text-white border-[#0128FD] shadow-sm"
-                            : "bg-white text-slate-600 border-slate-200 hover:border-[#0128FD] hover:text-[#0128FD]");
+                            ? "is-liquid-active text-white"
+                            : "text-slate-600 hover:text-[#0128FD]");
                 });
+                moveFilterIndicator(btn);
                 renderCatalog();
+            });
+
+            function moveFilterIndicator(targetBtn) {
+                const indicator = document.getElementById("filterIndicator");
+                const group = document.getElementById("filterGroup");
+                if (!indicator || !group || !targetBtn) return;
+                const btnRect = targetBtn.getBoundingClientRect();
+                const groupRect = group.getBoundingClientRect();
+                const x = btnRect.left - groupRect.left;
+                const y = btnRect.top - groupRect.top;
+                indicator.style.width = btnRect.width + "px";
+                indicator.style.height = btnRect.height + "px";
+                indicator.style.transform = "translate3d(" + x + "px, " + y + "px, 0)";
+                indicator.style.opacity = "1";
+            }
+
+            window.addEventListener("resize", function () {
+                const activeBtn = document.querySelector(".filter-btn.is-liquid-active");
+                if (activeBtn) moveFilterIndicator(activeBtn);
             });
 
             document.getElementById("catalogGrid").addEventListener("click", function (e) {
@@ -1411,6 +2081,9 @@
                     document.getElementById("accPrice").value = item.price;
                     document.getElementById("accStatus").value = item.status;
                     document.getElementById("accSoldCount").value = item.soldCount || 0;
+                    document.getElementById("accOriginalPrice").value = item.originalPrice || "";
+                    document.getElementById("accPromoLabel").value = item.promoLabel || "";
+                    document.getElementById("accPromoEnd").value = item.promoEnd || "";
                     document.getElementById("accDesc").value = item.desc;
                     document.getElementById("accImageUrl1").value = item.image || "";
                     document.getElementById("accImageUrl2").value = item.image2 || "";
@@ -1518,6 +2191,9 @@
                 const price = Number(document.getElementById("accPrice").value) || 0;
                 const status = document.getElementById("accStatus").value === "Terjual" ? "Terjual" : "Ready";
                 const soldCount = Math.max(0, Number(document.getElementById("accSoldCount").value) || 0);
+                const originalPrice = Math.max(0, Number(document.getElementById("accOriginalPrice").value) || 0);
+                const promoLabel = document.getElementById("accPromoLabel").value.trim();
+                const promoEndVal = document.getElementById("accPromoEnd").value;
                 const desc = document.getElementById("accDesc").value.trim();
                 const image = uploadedDataUrl1 || document.getElementById("accImageUrl1").value.trim();
                 const image2 = uploadedDataUrl2 || document.getElementById("accImageUrl2").value.trim();
@@ -1531,12 +2207,12 @@
                     const id = Number(editIdVal);
                     const idx = accounts.findIndex(function (a) { return a.id === id; });
                     if (idx !== -1) {
-                        accounts[idx] = { id: id, title: title, category: category, price: price, status: status, soldCount: soldCount, desc: desc, image: image, image2: image2 };
+                        accounts[idx] = { id: id, title: title, category: category, price: price, originalPrice: originalPrice, promoLabel: promoLabel, promoEnd: promoEndVal, status: status, soldCount: soldCount, desc: desc, image: image, image2: image2 };
                         showToast("Katalog diperbarui");
                     }
                 } else {
                     const nextId = accounts.length ? Math.max.apply(null, accounts.map(function (a) { return a.id; })) + 1 : 1;
-                    accounts.unshift({ id: nextId, title: title, category: category, price: price, status: status, soldCount: soldCount, desc: desc, image: image, image2: image2 });
+                    accounts.unshift({ id: nextId, title: title, category: category, price: price, originalPrice: originalPrice, promoLabel: promoLabel, promoEnd: promoEndVal, status: status, soldCount: soldCount, desc: desc, image: image, image2: image2 });
                     showToast("Katalog ditambahkan");
                 }
 
@@ -1639,10 +2315,16 @@
                 showToast("Pengaturan Poster Welcome disimpan");
             });
 
-            document.getElementById("previewPosterBtn").addEventListener("click", function () {
-                // Gunakan nilai yang sedang diketik agar admin bisa langsung lihat hasilnya
-                posterCustomUrl = document.getElementById("settingPosterUrl").value.trim();
-                openWelcomePoster(true);
+            document.getElementById("savePromoBtn").addEventListener("click", function () {
+                promoEnabled = document.getElementById("settingPromoEnabled").checked;
+                promoTitle = document.getElementById("settingPromoTitle").value.trim() || "Promo Spesial";
+                promoEnd = document.getElementById("settingPromoEnd").value;
+                localStorage.setItem(KEY_PROMO_ENABLED, String(promoEnabled));
+                localStorage.setItem(KEY_PROMO_TITLE, promoTitle);
+                localStorage.setItem(KEY_PROMO_END, promoEnd);
+                startPromoCountdown();
+                syncToCloud();
+                showToast("Pengaturan Promo disimpan!");
             });
 
             document.getElementById("closeWelcomeBtn").addEventListener("click", closeWelcomePoster);
@@ -1672,19 +2354,218 @@
             });
 
             // Init
-            document.addEventListener("DOMContentLoaded", function () {
-                loadData();
-                renderCatalog();
-                renderWelcomePoster();
-                openWelcomePoster(false);
-                listenCloudRealtime();
-            });
-            if (document.readyState !== "loading") {
-                loadData();
-                renderCatalog();
-                renderWelcomePoster();
-                openWelcomePoster(false);
-                listenCloudRealtime();
+            function updateWibLiveClock() {
+                const el = document.getElementById("wibLiveClock");
+                if (!el) return;
+                const now = new Date();
+                const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+                const wib = new Date(utcMs + 7 * 3600000);
+                const h = String(wib.getHours()).padStart(2, "0");
+                const m = String(wib.getMinutes()).padStart(2, "0");
+                const s = String(wib.getSeconds()).padStart(2, "0");
+                el.textContent = h + ":" + m + ":" + s + " WIB";
+            }
+
+            function updateCatalogPromoTimers() {
+                updateWibLiveClock();
+                const now = Date.now();
+                let needRerender = false;
+                document.querySelectorAll(".catalog-promo-timer").forEach(function (el) {
+                    const endStr = el.getAttribute("data-promo-end");
+                    if (!endStr) {
+                        el.classList.add("hidden");
+                        return;
+                    }
+                    const target = new Date(endStr).getTime();
+                    if (isNaN(target)) {
+                        el.classList.add("hidden");
+                        return;
+                    }
+                    const diff = target - now;
+                    if (diff <= 0) {
+                        needRerender = true;
+                        return;
+                    }
+                    const days = Math.floor(diff / 86400000);
+                    const hours = Math.floor((diff % 86400000) / 3600000);
+                    const mins = Math.floor((diff % 3600000) / 60000);
+                    const secs = Math.floor((diff % 60000) / 1000);
+                    const h = String(hours).padStart(2, "0");
+                    const m = String(mins).padStart(2, "0");
+                    const s = String(secs).padStart(2, "0");
+                    el.textContent = (days > 0 ? days + "h " : "") + h + ":" + m + ":" + s;
+                });
+                if (needRerender) {
+                    renderCatalog();
+                    if (currentDetailItem && !document.getElementById("detailModal").classList.contains("hidden")) {
+                        openDetail(currentDetailItem.id);
+                    }
+                }
+            }
+            setInterval(updateCatalogPromoTimers, 1000);
+
+            const KEY_THEME = "zielll_store_theme_v1";
+            function applyTheme(isDark) {
+                document.documentElement.classList.toggle("dark", isDark);
+                const moon = document.getElementById("themeIconMoon");
+                const sun = document.getElementById("themeIconSun");
+                if (moon && sun) {
+                    moon.classList.toggle("hidden", isDark);
+                    sun.classList.toggle("hidden", !isDark);
+                }
+            }
+            const themeBtn = document.getElementById("themeToggleBtn");
+            if (themeBtn) {
+                const savedTheme = localStorage.getItem(KEY_THEME);
+                // Default menjadi dark mode (hitam) jika belum ada preferensi tersimpan
+                const isDarkDefault = savedTheme === null ? true : savedTheme === "dark";
+                applyTheme(isDarkDefault);
+                themeBtn.addEventListener("click", function () {
+                    const nextDark = !document.documentElement.classList.contains("dark");
+                    localStorage.setItem(KEY_THEME, nextDark ? "dark" : "light");
+                    applyTheme(nextDark);
+                });
+            }
+
+            // Tema Banner Welcome Dinamis berdasarkan Jam WIB (UTC+7)
+            let lastSkyMode = "";
+            let manualSkyMode = "auto";
+            function getWibHour() {
+                const now = new Date();
+                const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+                const wib = new Date(utcMs + 7 * 3600000);
+                return wib.getHours();
+            }
+            function applyHeroSkyByWib(force) {
+                const banner = document.getElementById("heroBannerDefault");
+                const skyLayer = document.getElementById("heroSkyLayer");
+                if (!banner || !skyLayer) return;
+
+                let mode = manualSkyMode;
+                if (mode === "auto") {
+                    const hour = getWibHour();
+                    if (hour >= 18 || hour < 4) {
+                        mode = "night";   // 18:00 - 03:59 WIB: Bintang jatuh
+                    } else if (hour >= 4 && hour < 7) {
+                        mode = "sunrise"; // 04:00 - 06:59 WIB: Matahari terbit
+                    } else if (hour >= 7 && hour < 17) {
+                        mode = "day";     // 07:00 - 16:59 WIB: Matahari terang di atas
+                    } else {
+                        mode = "sunset";  // 17:00 - 17:59 WIB: Matahari tenggelam
+                    }
+                }
+
+                if (!force && mode === lastSkyMode) return;
+                lastSkyMode = mode;
+
+                banner.className = "relative text-white px-5 py-7 sm:px-10 sm:py-10 text-center overflow-hidden transition-all duration-1000";
+                if (mode === "night") {
+                    banner.classList.add("bg-gradient-to-br", "from-[#020617]", "via-[#0f172a]", "to-[#1e1b4b]");
+                    skyLayer.innerHTML =
+                        '<span class="sky-star" style="top:14%;left:12%;animation-delay:0s;"></span>' +
+                        '<span class="sky-star" style="top:28%;left:26%;animation-delay:0.8s;"></span>' +
+                        '<span class="sky-star" style="top:18%;left:48%;animation-delay:1.4s;"></span>' +
+                        '<span class="sky-star" style="top:34%;left:74%;animation-delay:0.4s;"></span>' +
+                        '<span class="sky-star" style="top:12%;left:86%;animation-delay:1.9s;"></span>' +
+                        '<span class="sky-star" style="top:45%;left:18%;animation-delay:1.1s;"></span>' +
+                        '<span class="sky-star" style="top:52%;left:82%;animation-delay:2.1s;"></span>' +
+                        '<span class="shooting-star" style="top:8%;left:78%;animation-delay:0s;animation-duration:3.8s;"></span>' +
+                        '<span class="shooting-star" style="top:2%;left:52%;animation-delay:1.8s;animation-duration:4.5s;"></span>' +
+                        '<span class="shooting-star" style="top:22%;left:92%;animation-delay:3.1s;animation-duration:4.1s;"></span>';
+                } else if (mode === "sunrise") {
+                    banner.classList.add("bg-gradient-to-b", "from-[#1e3a8a]", "via-[#c2410c]", "to-[#fbbf24]");
+                    skyLayer.innerHTML = '<div class="sky-sun-rise"></div>';
+                } else if (mode === "day") {
+                    banner.classList.add("bg-gradient-to-br", "from-[#0284c7]", "via-[#2563eb]", "to-[#0128FD]");
+                    skyLayer.innerHTML = '<div class="sky-sun-noon"></div>';
+                } else {
+                    banner.classList.add("bg-gradient-to-b", "from-[#4338ca]", "via-[#ea580c]", "to-[#991b1b]");
+                    skyLayer.innerHTML = '<div class="sky-sun-set"></div>';
+                }
+            }
+            const skyModeGroup = document.getElementById("skyModeButtons");
+            if (skyModeGroup) {
+                skyModeGroup.addEventListener("click", function (e) {
+                    const btn = e.target.closest(".sky-mode-btn");
+                    if (!btn) return;
+                    manualSkyMode = btn.getAttribute("data-sky-mode") || "auto";
+                    document.querySelectorAll(".sky-mode-btn").forEach(function (b) {
+                        const active = b === btn;
+                        b.className = "sky-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition " +
+                            (active ? "bg-[#0128FD] text-white border-[#0128FD]" : "bg-white text-slate-700 border-slate-300");
+                    });
+                    applyHeroSkyByWib(true);
+                    showToast("Preview suasana: " + btn.textContent);
+                });
+            }
+            applyHeroSkyByWib();
+            setInterval(applyHeroSkyByWib, 30000);
+
+            function renderSkeletonCatalog() {
+                const grid = document.getElementById("catalogGrid");
+                if (!grid) return;
+                let html = "";
+                for (let i = 0; i < 4; i++) {
+                    html +=
+                        '<div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col shadow-sm">' +
+                            '<div class="aspect-[2044/2560] skeleton-box"></div>' +
+                            '<div class="p-3 sm:p-4 space-y-2.5">' +
+                                '<div class="h-3.5 w-3/4 rounded skeleton-box"></div>' +
+                                '<div class="h-4 w-1/2 rounded skeleton-box"></div>' +
+                                '<div class="h-8 w-full rounded-xl skeleton-box mt-2"></div>' +
+                            '</div>' +
+                        '</div>';
+                }
+                grid.innerHTML = html;
+            }
+
+            function hideSplashScreen() {
+                const splash = document.getElementById("splashScreen");
+                if (splash) splash.classList.add("splash-hide");
+            }
+
+            let appInitialized = false;
+            function initApp() {
+                if (appInitialized) return;
+                appInitialized = true;
+                try {
+                    renderSkeletonCatalog();
+                    loadData();
+                    renderWelcomePoster();
+                    updateWibLiveClock();
+                    listenCloudRealtime();
+                    const activeBtn = document.querySelector(".filter-btn.is-liquid-active");
+                    if (activeBtn) moveFilterIndicator(activeBtn);
+                } catch (err) {
+                    console.error("Init error:", err);
+                }
+                setTimeout(function () {
+                    try {
+                        renderCatalog();
+                    } catch (err) {
+                        console.error("Render catalog error:", err);
+                    }
+                    hideSplashScreen();
+                    const sharedId = new URLSearchParams(window.location.search).get("id");
+                    if (sharedId) {
+                        const found = accounts.find(function (a) { return String(a.id) === String(sharedId); });
+                        if (found) {
+                            openDetail(found.id);
+                        } else {
+                            openWelcomePoster(false);
+                        }
+                    } else {
+                        openWelcomePoster(false);
+                    }
+                    const activeBtn = document.querySelector(".filter-btn.is-liquid-active");
+                    if (activeBtn) moveFilterIndicator(activeBtn);
+                }, 850);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initApp);
+            } else {
+                initApp();
             }
         })();
     </script>
